@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 import math
 
+type float_int = int | float
+type coords = tuple[float_int, float_int]
 
 @dataclass
 class Point:
@@ -22,21 +24,20 @@ class Point:
         displayed_name = self.name if self.name is not None else ''
         return f"{displayed_name}({self.x:0.3f}, {self.y:0.3f})"
 
-    # implements +=
-    def __iadd__(self, other):
-        if type(other) is float:
-            self.x += other
-            self.y += other
-        elif type(other) is tuple and len(other) == 2 and type(other[0]) is float and type(other[1]) is float:
-            self.x += other[0]
-            self.y += other[1]
-        # TODO: other acceptable cases
+    # implements operator '+='
+    def __iadd__(self, other: float_int | coords) -> Point:
+        if type(other) is float or type(other) is int:
+            self.x += float(other)
+            self.y += float(other)
+        elif type(other) is tuple:
+            self.x += float(other[0])
+            self.y += float(other[1])
         else:
             return NotImplemented
         return self
 
     # def distance(self, other: 'Point') -> float:  # python <3.14
-    def distance(self, other: Point) -> float:
+    def distance(self, other: Point) -> float: # python >= 3.14
         # return math.sqrt(
         #     (self.x - other.x)**2
         #     + (self.y - other.y)**2
