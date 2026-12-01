@@ -7,10 +7,19 @@ from geometry.point import Point
 def default_point():
     return Point()
 
+@pytest.fixture
+def point_a():
+    return Point(name='A', x=2.5, y=4.75)
+
 def test_point_init_all_defaults(default_point: Point):
     assert 0.0 == default_point.x
     assert 0.0 == default_point.y
     assert default_point.name is None
+
+def test_point_init_all_params(point_a: Point):
+    assert 'A' == point_a.name
+    assert 2.5 == point_a.x
+    assert 4.75 == point_a.y
 
 # TODO: other test cases for __init__
 
@@ -34,8 +43,8 @@ def test_point_init_all_defaults(default_point: Point):
         ]
 )
 def test_point_distance(x1, y1, x2, y2, expected_distance, margin):
-    p1 = Point(x1, y1, 'A')
-    p2 = Point(x2, y2, 'B')
+    p1 = Point(x=x1, y=y1, name='A')
+    p2 = Point(x=x2, y=y2, name='B')
     actual_distance = p1.distance(p2)
     assert expected_distance == pytest.approx(actual_distance, rel=margin)
     actual_distance = p2.distance(p1)
