@@ -61,6 +61,10 @@ class Point(Form):
             self.y - other.y,
         )
 
+    @override
+    def translate(self, delta_x: float, delta_y: float) -> None:
+        self += (delta_x, delta_y)
+
 
 @dataclass
 class WeightedPoint(Point):
