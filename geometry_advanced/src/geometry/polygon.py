@@ -13,6 +13,9 @@ class Polygon(Form, Mesurable2D):
 
     # TODO: improve __str__
 
+    def order(self) -> int:
+        return len(self.vertices)
+
     @override
     def translate(self, delta_x: float, delta_y: float) -> None:
         for v in self.vertices:
@@ -20,10 +23,17 @@ class Polygon(Form, Mesurable2D):
 
     @override
     def area(self) -> float:
-        # TODO
-        return 0.0
+        res = 0.0
+        for i, v in enumerate(self.vertices):
+            next_v = self.vertices[(i + 1) % self.order()]
+            res += v.x * next_v.y - next_v.x * v.y
+        return abs(res) / 2
+
 
     @override
     def perimeter(self) -> float:
-        # TODO
-        return 0.0
+        res = 0.0
+        for i, v in enumerate(self.vertices):
+            next_v = self.vertices[(i + 1) % self.order()]
+            res += v.distance(next_v)
+        return res

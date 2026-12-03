@@ -28,3 +28,6 @@ class Circle(Form, Mesurable2D):
     @override
     def perimeter(self) -> float:
         return 2 * math.pi * self.radius
+
+    def diameter(self) -> float: ...
+    
