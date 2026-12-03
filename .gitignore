@@ -3,6 +3,7 @@
 .pytest_cache/
 __pycache__/
 *.pdf
+.coverage
 
 # data opendata or generated
 dataproject/data/
